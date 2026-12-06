@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Cat Maous
+Name[ar]=قط ماوس
+GenericName=Desktop Cat
+GenericName[ar]=قطة سطح المكتب
+Comment=A cute cat that walks on your screens and follows the mouse
+Comment[ar]=قطة كيوت تتجوّل على شاشتك وتتبع مؤشّر الفأرة
+Exec=@EXEC@
+Icon=cat-maous
+Terminal=false
+Categories=Utility;Amusement;
+Keywords=cat;pet;desktop;cute;
+Keywords[ar]=قطة;حيوان;سطح المكتب;
+StartupNotify=false

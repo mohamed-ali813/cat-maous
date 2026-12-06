@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-win/
+venv/
+
+# Packaging output
+build/
+dist/
+*.spec.bak
+
+# Android / buildozer
+android/.buildozer/
+android/bin/
+android/.gradle/
+android/assets/skins/
+android/assets/icon-512.png
+*.apk
+*.aab
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Freebuff workspace metadata
+.freebuff/
+
+# Local settings
+config.json.bak

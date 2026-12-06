@@ -1,0 +1,30 @@
+# Cat Maous — Windows build
+name: windows-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+
+      - name: Build the executable
+        shell: pwsh
+        run: ./packaging/windows/build.ps1
+
+      - name: Upload the zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: CatMaous-win64
+          path: dist/CatMaous-win64.zip
+          if-no-files-found: error

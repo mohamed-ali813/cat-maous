@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Cat Maous
+Name[ar]=قط ماوس
+Comment=Start the desktop cat with the KDE session
+Comment[ar]=تشغيل قطة سطح المكتب مع جلسة كدي
+Exec=@EXEC@
+Icon=cat-maous
+Terminal=false
+Hidden=false
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
+OnlyShowIn=KDE;
