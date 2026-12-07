@@ -1,0 +1,12 @@
+
+[Desktop Entry]
+Type=Application
+Name=Cat Maous
+Name[ar]=قط ماوس
+GenericName=Desktop Cat
+Comment=A cute cat that lives on your desktop
+Exec=AppRun
+Icon=cat-maous
+Terminal=false
+Categories=Utility;Amusement;
+StartupNotify=false
