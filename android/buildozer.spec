@@ -14,6 +14,7 @@ fullscreen = 1
 icon.filename = %(source.dir)s/assets/icon-512.png
 presplash.filename = %(source.dir)s/assets/icon-512.png
 android.api = 34
+android.build_tools_version = 35.0.0
 android.minapi = 24
 android.ndk_api = 24
 android.archs = arm64-v8a, armeabi-v7a
