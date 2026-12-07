@@ -14,26 +14,62 @@ jobs:
   # ==================================
   # Android APK
   # ==================================
+  
   android:
     name: Build Android APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.10"
 
-      - name: Prepare skins
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git zip unzip \
+            autoconf automake libtool libltdl-dev \
+            pkg-config zlib1g-dev \
+            libncurses5-dev libncursesw5-dev libtinfo5 \
+            cmake libffi-dev libssl-dev
+
+      - name: Install Buildozer
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --user \
+            buildozer \
+            "Cython==0.29.34" \
+            virtualenv
+
+      - name: Add Buildozer to PATH
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Buildozer
+        uses: actions/cache@v4
+        with:
+          path: ~/.buildozer
+          key: android-release-${{ runner.os }}-${{ hashFiles('android/buildozer.spec') }}
+          restore-keys: |
+            android-release-${{ runner.os }}-
+
+      - name: Prepare Android assets
         run: python android/build_assets.py
 
       - name: Build APK
-        uses: ArtemSBulgakov/buildozer-action@v1
-        with:
-          workdir: android
-          command: buildozer -v android debug
-          buildozer_version: stable
+        working-directory: android
+        run: buildozer -v android debug
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
@@ -41,6 +77,8 @@ jobs:
           name: CatMaous-Android
           path: android/bin/*.apk
           if-no-files-found: error
+          retention-days: 30
+
 
 
   # ==================================
