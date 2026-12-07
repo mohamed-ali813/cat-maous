@@ -3,7 +3,7 @@
 
 from pathlib import Path
 
-ROOT = Path(SPECPATH).resolve().parent.parent.parent
+ROOT = Path(SPECPATH).resolve().parent.parent
 
 a = Analysis(
     [str(ROOT / "packaging" / "linux" / "launcher.py")],
